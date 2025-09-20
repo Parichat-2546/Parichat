@@ -2,19 +2,23 @@
 <html>
 <head>
 <meta charset="utf-8">
-<title>ปาริชาติ ทัพธานี (ลูกกรอก)</title>
+<title>ณิตญา คำสมศรี</title>
 </head>
+
 <body>
-<h1> แสดงข้อมูลคณะ -- ปาริชาติ ทัพธานี (ลูกกรอก)</h1>
+<h1>เพิ่มข้อมูลนิสิต -- ณิตญา คำสมศรี(ครีม)</h1>
+
 <form method="post" action="">
-ชื่อคณะ <input type="text" name="fname" autofocus required>
-<button type="submit" name="Submit"> ค้นหา </button>
-</form>
+ รหัสนิสิต <input type="text" name="sid" autofocus required>
+ ชื่อนิสิต <input type="text" name="sname" required ><br>
+ <button type="submit" name="Submit">บันทึก</button>
+ </form> 
+<hr>
 <?php
 if (isset($_POST['Submit'])){
     include("connectdb.php");
-    $fname = $_POST['fname'];
-    $sql = "INSERT INTO faculty VALUES (NULL , '{$fname}');";
+    $sname = $_POST['sid'];
+    $sql = "INSERT INTO student (s_id, s_name)VALUES ('{$sid}' , '{$fname}');";
     mysqli_query($conn,$sql) or die ("insert error");
     
     echo "<script>";
@@ -24,20 +28,5 @@ if (isset($_POST['Submit'])){
 
 ?>
 
-
-<?php
-    include("connectdb.php");
-    $sql = "SELECT * FROM faculty";
-    $rs = mysqli_query($conn,$sql);
-    while ($data = mysqli_fetch_array($rs)){
-        echo $data["f_id"]."<br>";
-        echo $data["f_name"]."<br>";
-		echo "<a href= 'delete_facunlty.php?fid={$data['f_id']}' onClick='return confirm(\"ยืนยันการลบ?\");'>ลบ</a> <hr>";      
-	    
-        
-    }
-    
-    mysqli_close($conn);
-?>
 </body>
 </html>

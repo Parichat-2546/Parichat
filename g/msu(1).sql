@@ -26,23 +26,24 @@ USE `msu_Parichat`;
 -- --------------------------------------------------------
 
 --
--- Table structure for table `faculty`
+-- Table structure for table `facunlty`
 --
 
-CREATE TABLE `faculty` (
+CREATE TABLE `facunlty` (
   `f_id` int(4) NOT NULL,
   `f_name` varchar(200) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `faculty`
+-- Dumping data for table `facunlty`
 --
 
-INSERT INTO `faculty` (`f_id`, `f_name`) VALUES
+INSERT INTO `facunlty` (`f_id`, `f_name`) VALUES
 (1, 'คณะการบัญชีและการจัดการ'),
 (2, 'คณะวิทยาศาสตร์'),
-(3, 'คณะวิศวกรรมศาตร์'),
-(4, 'คณะแพทยศาสตร์');
+(3, 'คระวิศวกรมศาสตร์'),
+(4, 'คณะแพทยศาสตร์'),
+(5, 'คณะสิ่งแวดล้อม');
 
 -- --------------------------------------------------------
 
@@ -63,9 +64,8 @@ CREATE TABLE `student` (
 --
 
 INSERT INTO `student` (`s_id`, `s_name`, `s_address`, `s_gpax`, `f_id`) VALUES
-('66010915570', 'นายสมปอง รักดี', 'มหาสารคาม', 4.00, 1),
-('66010915602', 'นายรักดี รักเรียน', 'มหาสารคาม', 3.00, 3),
-('6610915570', 'นายสมปอง รักดี', 'ร้อยเอ็ด', 3.88, 2),
+('', '6701090001', '', 0.00, 0),
+('66010915570', 'นายสมปอง รักดี', 'บ้านหนองข่า', 3.50, 1),
 ('67010916173', 'นายกษิดิศ ศรีกงพลี', 'ขอนแก่น', 3.34, 1),
 ('67010974002', 'นายขจรศักดิ์ จันทรเสนา', 'อุดรธานี', 2.83, 1),
 ('67010974003', 'นายคณาธิป ขวากุดแข้', 'ร้อยเอ็ด', 3.46, 3),
@@ -80,17 +80,16 @@ INSERT INTO `student` (`s_id`, `s_name`, `s_address`, `s_gpax`, `f_id`) VALUES
 ('67010974015', 'นางสาววณิชชา สดใส', 'กรุงเทพมหานคร', 3.65, 2),
 ('67010974016', 'นายวีรภัทร สุพร', 'กรุงเทพมหานคร', 2.39, 2),
 ('67010974018', 'นายอนันตยศ อินทราพงษ์', 'มหาสารคาม', 3.65, 4),
-('67010974019', 'นายอัครพนธ์ ป้อมพระราช', 'กาฬสินธุ์', 2.67, 1),
-('68010910287', 'นายสมชาย กายงาม', '', 0.00, 0);
+('67010974019', 'นายอัครพนธ์ ป้อมพระราช', 'กาฬสินธุ์', 2.67, 1);
 
 --
 -- Indexes for dumped tables
 --
 
 --
--- Indexes for table `faculty`
+-- Indexes for table `facunlty`
 --
-ALTER TABLE `faculty`
+ALTER TABLE `facunlty`
   ADD PRIMARY KEY (`f_id`);
 
 --
@@ -104,10 +103,10 @@ ALTER TABLE `student`
 --
 
 --
--- AUTO_INCREMENT for table `faculty`
+-- AUTO_INCREMENT for table `facunlty`
 --
-ALTER TABLE `faculty`
-  MODIFY `f_id` int(4) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+ALTER TABLE `facunlty`
+  MODIFY `f_id` int(4) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
